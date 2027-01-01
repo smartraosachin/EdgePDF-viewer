@@ -10,9 +10,7 @@
 
 [Download](#download) · [Features](#features) · [Getting Started](#getting-started) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Contributing](CONTRIBUTING.md)
 
-<!-- Add a screenshot at assets/screenshots/main.png, then remove the comment markers below.
 ![EdgePDF Reader](assets/screenshots/main.png)
--->
 
 </div>
 
