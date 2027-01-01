@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:;" />
+  <title>EdgePDF Reader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="top-hover-zone" aria-hidden="true"></div>
+
+  <header id="toolbar" role="toolbar" aria-label="PDF Controls">
+    <div class="toolbar-group toolbar-left">
+      <button id="btn-sidebar" class="icon-btn" title="Toggle Outline &amp; Thumbnails (Ctrl+B)" aria-label="Toggle Sidebar" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+      </button>
+      <button id="btn-open" class="tool-btn" title="Open PDF File (Ctrl+O)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Open</span>
+      </button>
+      <span id="doc-title" class="doc-title" title="No PDF open">No document open</span>
+    </div>
+
+    <div class="toolbar-group toolbar-center">
+      <button id="btn-prev" class="icon-btn" title="Previous Page (PageUp / Left)" aria-label="Previous Page" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="page-jump">
+        <input id="input-page" type="number" min="1" value="1" aria-label="Current page" disabled />
+        <span class="page-sep">/</span>
+        <span id="total-pages">0</span>
+      </div>
+      <button id="btn-next" class="icon-btn" title="Next Page (PageDown / Right)" aria-label="Next Page" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div class="divider"></div>
+
+      <button id="btn-zoom-out" class="icon-btn" title="Zoom Out (Ctrl+-)" aria-label="Zoom Out" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      </button>
+      <select id="select-zoom" class="zoom-select" aria-label="Zoom level" disabled>
+        <option value="edge-width">Screen Edge Width</option>
+        <option value="fit-width" selected>Fit Width</option>
+        <option value="fit-page">Fit Page</option>
+        <option value="0.75">75%</option>
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+        <option value="custom" hidden>Custom</option>
+      </select>
+      <button id="btn-zoom-in" class="icon-btn" title="Zoom In (Ctrl+=)" aria-label="Zoom In" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      </button>
+    </div>
+
+    <div class="toolbar-group toolbar-right">
+      <button id="btn-find" class="icon-btn" title="Find in Document (Ctrl+F)" aria-label="Find" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button id="btn-rotate" class="icon-btn" title="Rotate 90° Clockwise (R)" aria-label="Rotate" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <button id="btn-trim" class="tool-btn toggle-btn" title="Auto-Trim Baked-In White Page Margins (M)" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+        <span>Trim Margins</span>
+      </button>
+      <button id="btn-night" class="icon-btn toggle-btn" title="Night Paper Invert Mode (Ctrl+I)" aria-label="Night Paper Mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="btn-fullscreen" class="primary-btn" title="Full Screen — Edge-to-Edge Screen Width (F11)">
+        <svg id="icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <svg id="icon-fs-exit" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span id="label-fullscreen">Full Screen</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="find-bar" class="find-bar hidden" role="search" aria-label="Find in PDF">
+    <input id="find-input" type="text" placeholder="Find in PDF..." aria-label="Search text" />
+    <span id="find-status" class="find-status">0 / 0</span>
+    <button id="btn-find-prev" class="icon-btn" title="Previous match (Shift+Enter)" aria-label="Previous match">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <button id="btn-find-next" class="icon-btn" title="Next match (Enter)" aria-label="Next match">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <button id="btn-find-close" class="icon-btn" title="Close Search (Esc)" aria-label="Close Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <main id="workspace">
+    <aside id="sidebar" class="sidebar hidden" aria-label="Document Navigation">
+      <div class="sidebar-tabs">
+        <button id="tab-thumbnails" class="sidebar-tab active">Pages</button>
+        <button id="tab-outline" class="sidebar-tab">Contents</button>
+      </div>
+      <div id="thumbnails-pane" class="sidebar-pane"></div>
+      <div id="outline-pane" class="sidebar-pane hidden"></div>
+    </aside>
+
+    <section id="viewer-container" tabindex="0" aria-label="PDF Document Viewport">
+      <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-card">
+          <div class="welcome-badge">Edge-to-Edge Desktop PDF Reader</div>
+          <h1>EdgePDF Reader</h1>
+          <p class="welcome-subtitle">
+            Open any PDF to read cleanly, then click <strong>Full Screen</strong>, double-click the page, or press <kbd>F11</kbd> to expand the document across the full width of your laptop screen with zero side borders.
+          </p>
+          <div class="welcome-actions">
+            <button id="btn-welcome-open" class="primary-btn large-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>Open PDF File</span>
+            </button>
+            <span class="drop-hint">or drag &amp; drop a <code>.pdf</code> anywhere here</span>
+          </div>
+
+          <div id="recent-section" class="recent-section hidden">
+            <h2>Recent Documents</h2>
+            <div id="recent-list" class="recent-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pages-stack" class="pages-stack hidden"></div>
+    </section>
+  </main>
+
+  <div id="fs-scroll-track" class="fs-scroll-track hidden" aria-hidden="true">
+    <div id="fs-scroll-thumb" class="fs-scroll-thumb"></div>
+  </div>
+
+  <div id="fs-toast" class="fs-toast hidden" role="status" aria-live="polite">
+    Full Screen Edge-to-Edge Active &bull; Double-click, move pointer to top edge, or press <kbd>Esc</kbd> / <kbd>F11</kbd> to exit
+  </div>
+
+  <div id="drop-overlay" class="drop-overlay hidden">
+    <div class="drop-overlay-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>Drop PDF to Open</span>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

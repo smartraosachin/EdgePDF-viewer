@@ -1,0 +1,55 @@
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.nupkg
+
+# Node / Electron
+node_modules/
+dist/
+out/
+release/
+.npmrc
+yarn-error.log
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+*.egg-info/
+
+# Build and packaging output
+*.exe
+*.msi
+*.zip
+*.7z
+*.pdb
+*.log
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem

@@ -1,17 +1,112 @@
-# EdgePDF-viewer
-EdgePDF Reader is a fast, distraction-free Windows desktop PDF reader built specifically for comfortable, edge-to-edge full-screen reading on laptops. Unlike conventional viewers that leave wide sidebars, floating toolbars, or wasted scrollbar gutters on widescreen displays, EdgePDF Reader turns every inch of your screen into pure reading space.
-EdgePDF Reader is a dedicated desktop PDF viewer for Windows laptops engineered around one core goal: giving you an uninterrupted, edge-to-edge full-screen reading experience without sacrificing crisp typography or everyday productivity tools.
+<div align="center">
 
-Edge-to-Edge Full-Screen Experience
-Instant Activation: Click the Full Screen button in the top toolbar, double-click anywhere on the PDF or viewport, press F11, or select Full Screen — Edge-to-Edge Width from the View or right-click menu.
-Full Screen Width, Zero Borders: Entering full screen transitions the window into true borderless OS full-screen mode, hides the menu bar and sidebar, removes all horizontal padding and page shadows, and suppresses the classic scrollbar gutter in favor of a subtle floating scroll indicator—so every page spans 100% of your screen width from edge to edge.
-Auto-Hiding Controls: Move your mouse pointer to the top edge of the screen whenever you need quick access to page jumping, zoom controls, search, or Exit Full Screen; move away and the toolbar smoothly tucks back out of view. Press Esc, F11, or double-click again at any time to restore your previous windowed layout and zoom level.
-Smart Margin Trimming (M): Many PDFs and scanned books contain large white margins built into the page geometry. Enabling Trim Margins inspects the horizontal ink bounds of each page and scales/positions the canvas so actual content extends closer to the edges of your display.
-Ultra-High-Quality Rendering Engine
-Supersampled HiDPI Output: Built on Mozilla PDF.js inside Electron, EdgePDF Reader renders visible pages using 2x physical-pixel supersampling (with a minimum 2.5x CSS-pixel multiplier, safely bounded up to 8192px and 36M pixels for oversized pages) alongside high-quality canvas image smoothing (imageSmoothingQuality = 'high').
-Crisp Scanned & Vector Pages: Expanded worker image decoding limits (128 MB area budget), system font matching, and 2x HiDPI sidebar thumbnails keep both vector documents and high-resolution scanned PDFs sharp, while lazy virtualized page rendering and automatic memory eviction keep multi-hundred-page PDFs responsive.
-Everyday Navigation & Native Desktop Workflow
-Quick File Access: Open PDFs through the native Windows file picker (Ctrl+O), drag and drop any .pdf file onto the window, or launch files directly via command-line arguments or the compiled EdgePDF Reader.exe launcher and Desktop shortcut. Single-instance handling focuses the active window and opens newly launched documents seamlessly.
-Reading History & Bookmarks: A built-in Recent Documents screen tracks your recent PDFs and remembers your last-read page so you can pick up right where you left off.
-Sidebar (Ctrl+B): Toggle between lazy-loaded page thumbnails and the document's interactive Table of Contents outline for rapid navigation across long manuals, textbooks, or reports.
-Search, Select & Comfort Tools: Select and copy text accurately at any zoom level, locate keywords quickly with Ctrl+F match highlighting and next/previous cycling, rotate pages clockwise (R), switch between Screen Edge Width, Fit Width, Fit Page, or custom zoom steps (Ctrl+= / Ctrl+-), and enable Night Paper Mode (Ctrl+I) for comfortable inverted dark-paper reading at night.
+# EdgePDF Reader
+
+**A fast, distraction-free PDF reader built for comfortable, edge-to-edge full-screen reading on Windows laptops.**
+
+[![Platform](https://img.shields.io/badge/platform-Windows-blue)](#download)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Latest Release](https://img.shields.io/badge/download-latest%20release-orange)](../../releases/latest)
+
+[Download](#download) · [Features](#features) · [Getting Started](#getting-started) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Contributing](CONTRIBUTING.md)
+
+<!-- Add a screenshot at assets/screenshots/main.png, then remove the comment markers below.
+![EdgePDF Reader](assets/screenshots/main.png)
+-->
+
+</div>
+
+## Why EdgePDF Reader?
+
+Conventional PDF viewers often leave wide sidebars, floating toolbars and wasted scrollbar space on widescreen displays. EdgePDF Reader is designed to turn the whole screen into reading space, without sacrificing clear typography or everyday productivity tools.
+
+## Features
+
+- **Edge-to-edge full-screen reading** — the PDF uses the full width of the display.
+- **True borderless full screen** — no wasted borders around the document.
+- **Instant full-screen activation** — use the toolbar button, double-click the PDF/viewport, press `F11`, or choose **Full Screen — Edge-to-Edge Width** from the View or right-click menu.
+- **Distraction-free interface** — built for long, comfortable reading sessions on laptops.
+- **Widescreen friendly** — designed to make proper use of modern laptop displays.
+- **Auto-hiding controls** — move the pointer to the top edge for page jumping, zoom, search and exiting full screen.
+- **Smart Margin Trimming (`M`)** — reduces large built-in white margins so scanned books and documents use more of the display.
+- **High-quality rendering** — built with Electron and Mozilla PDF.js, with supersampled HiDPI rendering for crisp vector and scanned pages.
+- **Fast navigation** — recent documents with last-read page, page thumbnails and PDF table-of-contents outline.
+- **Everyday reading tools** — text selection, search, page rotation, multiple zoom modes and Night Paper Mode.
+
+## Download
+
+Download the latest Windows build from the [Releases](../../releases/latest) page.
+
+## Getting Started
+
+1. Download the latest release.
+2. Install or extract the app, depending on the release package.
+3. Open a PDF and start reading.
+4. Press `F11` or double-click the document to enter edge-to-edge full-screen mode.
+
+See [docs/getting-started.md](docs/getting-started.md) for more detail.
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+O` | Open a PDF |
+| `F11` / Double-click | Toggle full-screen mode |
+| `Esc` | Exit full-screen mode |
+| `Ctrl+B` | Toggle sidebar |
+| `Ctrl+F` | Search in the document |
+| `M` | Toggle Smart Margin Trimming |
+| `R` | Rotate page clockwise |
+| `Ctrl+=` / `Ctrl+-` | Zoom in / out |
+| `Ctrl+I` | Toggle Night Paper Mode |
+
+See [docs/keyboard-shortcuts.md](docs/keyboard-shortcuts.md) for the full list.
+
+## Project Structure
+
+```text
+EdgePDF-viewer/
+├── .github/              # Issue and pull request templates
+├── assets/               # Icons and screenshots
+├── docs/                 # User documentation
+├── src/                  # Application source code
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+└── SECURITY.md
+```
+
+## Build from Source
+
+EdgePDF Reader is built with **Electron** and **Mozilla PDF.js**.
+
+### Prerequisites
+
+- Windows
+- Node.js and npm
+- Git
+
+### Run locally
+
+```powershell
+git clone https://github.com/smartraosachin/EdgePDF-viewer.git
+cd EdgePDF-viewer
+npm install
+npm start
+```
+
+If the start script has a different name in `package.json`, use that script instead.
+
+## Contributing
+
+Bug reports, feature requests and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing.
+
+## Security
+
+Please do not report security vulnerabilities in public issues. See [SECURITY.md](SECURITY.md).
+
+## License
+
+EdgePDF Reader is released under the [MIT License](LICENSE).

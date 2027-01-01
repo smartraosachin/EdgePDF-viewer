@@ -1,0 +1,78 @@
+{
+  "name": "edge-pdf-reader",
+  "version": "1.0.0",
+  "description": "Edge-to-edge full-screen desktop PDF reader for Windows laptops",
+  "author": "EdgePDF Reader",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/unit.test.mjs",
+    "dist": "electron-builder --win nsis"
+  },
+  "keywords": [
+    "pdf",
+    "reader",
+    "fullscreen",
+    "electron"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.edgepdf.reader",
+    "productName": "EdgePDF Reader",
+    "compression": "maximum",
+    "afterPack": "./scripts/afterPack.cjs",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/main/**/*",
+      "src/renderer/**/*",
+      "src/shared/**/*",
+      "assets/**/*",
+      "package.json",
+      "!src/launcher/**",
+      "!node_modules/pdfjs-dist/**/*.map",
+      "!node_modules/pdfjs-dist/legacy/**",
+      "!node_modules/pdfjs-dist/types/**",
+      "!node_modules/pdfjs-dist/web/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/app-icon.ico",
+      "artifactName": "EdgePDF-Reader-Setup-${version}.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF Document",
+        "description": "Portable Document Format",
+        "role": "Viewer"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "EdgePDF Reader",
+      "installerIcon": "assets/app-icon.ico",
+      "uninstallerIcon": "assets/app-icon.ico",
+      "installerHeaderIcon": "assets/app-icon.ico"
+    }
+  }
+}
