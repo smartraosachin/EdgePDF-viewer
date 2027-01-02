@@ -39,7 +39,7 @@ Download the latest Windows build from the [Releases](../../releases/latest) pag
 
 1. Download the latest release.
 2. Install or extract the app, depending on the release package.
-3. Open a PDF and start reading.
+3. Open a PDF (or drag and drop one onto the window) and start reading.
 4. Press `F11` or double-click the document to enter edge-to-edge full-screen mode.
 
 See [docs/getting-started.md](docs/getting-started.md) for more detail.
